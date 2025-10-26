@@ -1,3 +1,4 @@
+import java.util.HashMap;
 
 public class IsThereSum {
     /**
@@ -9,7 +10,22 @@ public class IsThereSum {
      * @param target a hypothetical sum of two numbers.
      * @return true if two separate values in the array add up to a target, false otherwise.
      */
-    public boolean check(int[] arr, int target){
+    public boolean check(int[] arr, int target)
+    {
+        HashMap<Integer, Integer> sum_in_array = new HashMap<>();
+
+        for(int i = 0; i < arr.length; i++)
+        {
+            int complement = target - arr[i];
+
+            if(sum_in_array.containsKey(complement))
+            {
+                return true;
+            }
+            
+            sum_in_array.put(arr[i], i);
+        }
+
         return false;
     }
 }
